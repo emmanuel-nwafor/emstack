@@ -15,10 +15,12 @@ function ProjectCardSlide({
   project,
   index,
   total,
+  onOpenVideo,
 }: {
   project: ProjectItem;
   index: number;
   total: number;
+  onOpenVideo: (id: string, title: string) => void;
 }) {
   const [selectedSubAppIdx, setSelectedSubAppIdx] = useState(0);
 
@@ -134,7 +136,16 @@ function ProjectCardSlide({
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500/80" />
               </div>
               {project.image ? (
-                <div className="relative w-full aspect-[16/10] overflow-hidden bg-black">
+                <div
+                  className={`relative w-full aspect-[16/10] overflow-hidden bg-black ${
+                    project.youtubeId ? "group cursor-pointer" : ""
+                  }`}
+                  onClick={() => {
+                    if (project.youtubeId) {
+                      onOpenVideo(project.youtubeId, project.name);
+                    }
+                  }}
+                >
                   <Image
                     src={project.image}
                     alt={project.name}
@@ -143,6 +154,16 @@ function ProjectCardSlide({
                     className="object-cover object-top"
                     priority={index === 0}
                   />
+                  {project.youtubeId && (
+                    <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center gap-1.5">
+                      <div className="h-11 w-11 rounded-full bg-purple-400 text-slate-950 flex items-center justify-center shadow-[0_0_24px_rgba(192,132,252,0.85)]">
+                        <Icon icon="lucide:play" className="h-5 w-5 ml-0.5 fill-current" />
+                      </div>
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold text-white bg-black/70 border border-white/20">
+                        Watch Video
+                      </span>
+                    </div>
+                  )}
                 </div>
               ) : (
                 <div className="p-4 text-xs font-bold text-white">{project.headline}</div>
@@ -169,15 +190,38 @@ function ProjectCardSlide({
 
           <div className="flex items-center justify-between gap-2 pt-1">
             <div className="flex items-center gap-2">
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 text-slate-950 font-bold text-xs shadow-md"
-              >
-                <span>Visit project</span>
-                <Icon icon="lucide:arrow-up-right" className="h-3 w-3" />
-              </a>
+              {project.youtubeId ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => onOpenVideo(project.youtubeId!, project.name)}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 text-slate-950 font-bold text-xs shadow-md cursor-pointer"
+                  >
+                    <Icon icon="lucide:play" className="h-3 w-3 fill-current" />
+                    <span>Watch Demo</span>
+                  </button>
+
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-3 py-2 rounded-full border border-white/15 bg-white/5 text-[11px] font-mono text-white"
+                  >
+                    <Icon icon="lucide:external-link" className="h-3 w-3 text-neutral-300" />
+                    <span>YouTube</span>
+                  </a>
+                </>
+              ) : (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 text-slate-950 font-bold text-xs shadow-md"
+                >
+                  <span>Visit project</span>
+                  <Icon icon="lucide:arrow-up-right" className="h-3 w-3" />
+                </a>
+              )}
 
               {currentSubApp?.playStore && (
                 <a
@@ -276,15 +320,38 @@ function ProjectCardSlide({
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
             <div className="flex flex-wrap items-center gap-2">
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 text-slate-950 font-bold text-xs hover:opacity-95 transition-all hover:scale-105 active:scale-95 shadow-[0_0_24px_rgba(232,121,249,0.35)]"
-              >
-                <span>Visit project</span>
-                <Icon icon="lucide:arrow-up-right" className="h-3.5 w-3.5" />
-              </a>
+              {project.youtubeId ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => onOpenVideo(project.youtubeId!, project.name)}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 text-slate-950 font-bold text-xs hover:opacity-95 transition-all hover:scale-105 active:scale-95 shadow-[0_0_24px_rgba(232,121,249,0.35)] cursor-pointer"
+                  >
+                    <Icon icon="lucide:play" className="h-3.5 w-3.5 fill-current" />
+                    <span>Watch Demo</span>
+                  </button>
+
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-white/15 bg-white/[0.05] text-xs font-mono text-white hover:bg-white/10 hover:border-purple-300/40 transition-all cursor-pointer"
+                  >
+                    <Icon icon="lucide:external-link" className="h-3.5 w-3.5 text-neutral-300" />
+                    <span>YouTube</span>
+                  </a>
+                </>
+              ) : (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 text-slate-950 font-bold text-xs hover:opacity-95 transition-all hover:scale-105 active:scale-95 shadow-[0_0_24px_rgba(232,121,249,0.35)]"
+                >
+                  <span>Visit project</span>
+                  <Icon icon="lucide:arrow-up-right" className="h-3.5 w-3.5" />
+                </a>
+              )}
 
               {currentSubApp?.playStore && (
                 <a
@@ -450,15 +517,34 @@ function ProjectCardSlide({
                     </div>
 
                     {project.image ? (
-                      <div className="relative w-full aspect-[16/10] overflow-hidden bg-black">
+                      <div
+                        className={`relative w-full aspect-[16/10] overflow-hidden bg-black ${
+                          project.youtubeId ? "group cursor-pointer" : ""
+                        }`}
+                        onClick={() => {
+                          if (project.youtubeId) {
+                            onOpenVideo(project.youtubeId, project.name);
+                          }
+                        }}
+                      >
                         <Image
                           src={project.image}
                           alt={project.name}
                           fill
                           sizes="(max-width: 1024px) 100vw, 540px"
-                          className="object-cover object-top"
+                          className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                           priority={index === 0}
                         />
+                        {project.youtubeId && (
+                          <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 flex flex-col items-center justify-center gap-2 transition-all duration-300">
+                            <div className="h-16 w-16 rounded-full bg-purple-400 text-slate-950 flex items-center justify-center shadow-[0_0_35px_rgba(192,132,252,0.85)] group-hover:scale-110 group-active:scale-95 transition-all duration-300">
+                              <Icon icon="lucide:play" className="h-7 w-7 ml-1 fill-current" />
+                            </div>
+                            <span className="px-3 py-1 rounded-full text-xs font-mono font-semibold text-white bg-black/70 border border-white/20 backdrop-blur-md shadow-lg">
+                              Click to Watch Demo
+                            </span>
+                          </div>
+                        )}
                       </div>
                     ) : (
                       <div className="p-4 space-y-3">
@@ -492,6 +578,16 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
   const containerRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
+  const [activeVideo, setActiveVideo] = useState<{ id: string; title: string } | null>(null);
+
+  useEffect(() => {
+    if (!activeVideo) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveVideo(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeVideo]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -663,10 +759,62 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
               project={p}
               index={idx}
               total={projects.length}
+              onOpenVideo={(vid, title) => setActiveVideo({ id: vid, title })}
             />
           ))}
         </div>
       </div>
+
+      {activeVideo && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 lg:p-10 bg-black/85 backdrop-blur-xl animate-in fade-in duration-200"
+          onClick={() => setActiveVideo(null)}
+        >
+          <div
+            className="relative w-full max-w-4xl rounded-2xl border border-white/20 bg-[#0a0d14] overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.95)] flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-white/10 bg-[#121620]">
+              <div className="flex items-center gap-2.5 min-w-0 mr-3">
+                <span className="h-2.5 w-2.5 rounded-full bg-rose-500 animate-pulse shrink-0" />
+                <span className="text-xs sm:text-sm font-bold text-white truncate">
+                  {activeVideo.title}
+                </span>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <a
+                  href={`https://youtu.be/${activeVideo.id}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/15 bg-white/5 text-xs font-mono text-neutral-300 hover:text-white hover:bg-white/10 transition-all"
+                >
+                  <Icon icon="lucide:external-link" className="h-3 w-3" />
+                  <span>Open in YouTube</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setActiveVideo(null)}
+                  className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-all cursor-pointer"
+                  aria-label="Close video"
+                >
+                  <Icon icon="lucide:x" className="h-5 w-5" />
+                </button>
+              </div>
+            </div>
+            <div className="relative w-full aspect-video bg-black">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${activeVideo.id}?autoplay=1&rel=0`}
+                title={activeVideo.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                className="w-full h-full border-0"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

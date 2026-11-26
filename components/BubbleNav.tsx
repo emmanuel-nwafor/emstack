@@ -24,7 +24,7 @@ export default function BubbleNav({
   useGSAP(
     () => {
       if (!bubbleRef.current) return;
-      const targetX = isSwe ? travelX : 0;
+      const targetX = isSwe ? 0 : travelX;
 
       gsap.to(bubbleRef.current, {
         x: targetX,
@@ -80,19 +80,6 @@ export default function BubbleNav({
       >
         <div
           className={`relative z-10 flex h-full w-[50px] items-center justify-center transition-all duration-300 ${
-            !isSwe
-              ? "text-purple-300 scale-105 drop-shadow-[0_0_8px_rgba(216,180,254,0.8)]"
-              : isDarkTheme
-              ? "text-neutral-500 hover:text-neutral-300 opacity-60"
-              : "text-slate-400 hover:text-slate-600 opacity-60"
-          }`}
-          title="AI Automation Mode"
-        >
-          <Icon icon="lucide:bot" className="h-[20px] w-[20px]" />
-        </div>
-
-        <div
-          className={`relative z-10 flex h-full w-[50px] items-center justify-center transition-all duration-300 ${
             isSwe
               ? "text-white scale-105 drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]"
               : isDarkTheme
@@ -102,6 +89,19 @@ export default function BubbleNav({
           title="Software Engineering Mode"
         >
           <Icon icon="lucide:code-2" className="h-[18px] w-[18px]" />
+        </div>
+
+        <div
+          className={`relative z-10 flex h-full w-[50px] items-center justify-center transition-all duration-300 ${
+            !isSwe
+              ? "text-purple-300 scale-105 drop-shadow-[0_0_8px_rgba(216,180,254,0.8)]"
+              : isDarkTheme
+              ? "text-neutral-500 hover:text-neutral-300 opacity-60"
+              : "text-slate-400 hover:text-slate-600 opacity-60"
+          }`}
+          title="AI Automation Mode"
+        >
+          <Icon icon="lucide:bot" className="h-[20px] w-[20px]" />
         </div>
 
         <div

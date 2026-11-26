@@ -3,7 +3,7 @@
 import { useState, useCallback } from "react";
 import { NavMode, PORTFOLIO_CONTENT, ModeContent } from "@/data/portfolioContent";
 
-export function usePortfolioMode(initialMode: NavMode = "ai") {
+export function usePortfolioMode(initialMode: NavMode = "swe") {
   const [mode, setModeState] = useState<NavMode>(initialMode);
 
   const setMode = useCallback((nextMode: NavMode) => {

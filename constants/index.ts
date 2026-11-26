@@ -27,6 +27,7 @@ export interface ProjectItem {
   deviceType: "mobile" | "browser" | "desktop";
   image?: string;
   subApps?: ProjectSubApp[];
+  youtubeId?: string;
 }
 
 export interface ServiceItem {

@@ -24,7 +24,7 @@ import gsap from "gsap";
 
 export default function Home() {
   const [isDarkTheme] = useState(true);
-  const { mode, setMode } = usePortfolioMode("ai");
+  const { mode, setMode } = usePortfolioMode("swe");
   const [displayedMode, setDisplayedMode] = useState(mode);
   const mainRef = useRef<HTMLElement>(null);
 

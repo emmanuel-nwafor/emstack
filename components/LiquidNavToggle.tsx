@@ -23,7 +23,7 @@ export default function LiquidNavToggle({
   useGSAP(
     () => {
       if (!knobRef.current) return;
-      const targetX = isSwe ? travelX : 0;
+      const targetX = isSwe ? 0 : travelX;
 
       gsap.to(knobRef.current, {
         x: targetX,
@@ -60,7 +60,6 @@ export default function LiquidNavToggle({
       ref={containerRef}
       className="relative inline-flex items-center select-none"
     >
-      
       <div
         role="switch"
         aria-checked={isSwe}
@@ -69,7 +68,8 @@ export default function LiquidNavToggle({
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            onChange(isSwe ? "ai" : "swe")}
+            onChange(isSwe ? "ai" : "swe");
+          }
         }}
         className={`relative flex h-[50px] w-[346px] cursor-pointer items-center justify-between rounded-full p-1 transition-colors duration-500 focus:outline-none ${
           isDarkTheme
@@ -77,7 +77,20 @@ export default function LiquidNavToggle({
             : "bg-black/[0.05] border border-black/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.8),0_4px_16px_rgba(0,0,0,0.06)]"
         }`}
       >
-        
+        <div
+          className={`relative z-10 flex flex-1 h-full items-center justify-center gap-1.5 px-3 transition-colors duration-300 ${
+            isSwe
+              ? isDarkTheme
+                ? "text-white font-semibold"
+                : "text-slate-900 font-semibold"
+              : isDarkTheme
+              ? "text-neutral-400 font-medium hover:text-neutral-200"
+              : "text-slate-500 font-medium hover:text-slate-700"
+          }`}
+        >
+          <span className="text-[13px] tracking-tight">Software Eng</span>
+        </div>
+
         <div
           className={`relative z-10 flex flex-1 h-full items-center justify-center gap-1.5 px-3 transition-colors duration-300 ${
             !isSwe
@@ -91,21 +104,6 @@ export default function LiquidNavToggle({
         >
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
           <span className="text-[13px] tracking-tight">AI Automation</span>
-        </div>
-
-        
-        <div
-          className={`relative z-10 flex flex-1 h-full items-center justify-center gap-1.5 px-3 transition-colors duration-300 ${
-            isSwe
-              ? isDarkTheme
-                ? "text-white font-semibold"
-                : "text-slate-900 font-semibold"
-              : isDarkTheme
-              ? "text-neutral-400 font-medium hover:text-neutral-200"
-              : "text-slate-500 font-medium hover:text-slate-700"
-          }`}
-        >
-          <span className="text-[13px] tracking-tight">Software Eng</span>
         </div>
 
         <div
