@@ -90,3 +90,80 @@ html {
 .animate-marquee:hover {
   animation-play-state: paused;
 }
+
+@keyframes aurora-1 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(70px, -45px, 0) scale(1.15) rotate(16deg);
+  }
+  66% {
+    transform: translate3d(-60px, 35px, 0) scale(0.9) rotate(-12deg);
+  }
+}
+
+@keyframes aurora-2 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(-75px, 50px, 0) scale(1.12) rotate(-18deg);
+  }
+  66% {
+    transform: translate3d(45px, -30px, 0) scale(0.92) rotate(12deg);
+  }
+}
+
+@keyframes aurora-3 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-45px, -55px, 0) scale(1.18) rotate(15deg);
+  }
+}
+
+@keyframes aurora-4 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(55px, 45px, 0) scale(0.86) rotate(-16deg);
+  }
+}
+
+.animate-aurora-1 {
+  animation: aurora-1 18s ease-in-out infinite alternate;
+}
+
+.animate-aurora-2 {
+  animation: aurora-2 22s ease-in-out infinite alternate;
+}
+
+.animate-aurora-3 {
+  animation: aurora-3 15s ease-in-out infinite alternate;
+}
+
+.animate-aurora-4 {
+  animation: aurora-4 26s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-pulse {
+  0%, 100% {
+    opacity: 0.18;
+    transform: scale(1);
+  }
+  40% {
+    opacity: 0.38;
+    transform: scale(1.12);
+  }
+  70% {
+    opacity: 0.22;
+    transform: scale(0.94);
+  }
+}
+
+.animate-aurora-pulse {
+  animation: aurora-pulse 14s ease-in-out infinite;
+}

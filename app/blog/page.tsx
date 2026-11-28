@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Icon } from "@iconify/react";
 import { PORTFOLIO_CONTENT } from "@/data/portfolioContent";
 import BlogMusicPlayer from "@/components/BlogMusicPlayer";
+import AuroraBackground from "@/components/AuroraBackground";
 
 export default function BlogArchivePage() {
   const [selectedTag, setSelectedTag] = useState<string>("All");
@@ -31,13 +32,9 @@ export default function BlogArchivePage() {
   return (
     <div
       className="min-h-screen w-full font-sans text-white select-none overflow-x-hidden"
-      style={{
-        backgroundColor: "#050505",
-        backgroundImage:
-          "radial-gradient(circle at 80% 12%, rgba(192, 132, 252, 0.08) 0%, rgba(147, 51, 234, 0.03) 35%, transparent 65%)",
-      }}
     >
-      <header className="sticky top-0 z-50 backdrop-blur-xl bg-[#050505]/75 border-b border-white/10">
+      <AuroraBackground />
+      <header className="sticky top-0 z-50 backdrop-blur-xl bg-black/40 border-b border-white/10">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link
             href="/"
@@ -60,7 +57,7 @@ export default function BlogArchivePage() {
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-6 py-16 sm:py-24">
+      <main className="relative z-10 max-w-6xl mx-auto px-6 py-16 sm:py-24">
         <header className="mb-14 max-w-2xl">
           <span className="text-xs font-mono font-semibold text-purple-300 uppercase tracking-widest block mb-2">
             Engineering Archives
@@ -98,7 +95,7 @@ export default function BlogArchivePage() {
             <Link
               key={item.id}
               href={`/blog/${item.id}`}
-              className="group flex flex-col justify-between p-7 rounded-2xl border border-white/10 bg-[#07090d]/80 backdrop-blur-2xl transition-all duration-300 hover:border-purple-300/40 hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(216,180,254,0.08)] cursor-pointer"
+              className="group flex flex-col justify-between p-7 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-2xl transition-all duration-300 hover:border-purple-300/40 hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(216,180,254,0.08)] cursor-pointer"
             >
               <div>
                 <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400 mb-3">

@@ -691,7 +691,7 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
     <section
       id="work"
       ref={containerRef}
-      className="relative z-20 w-full min-h-screen lg:h-screen lg:overflow-hidden border-t border-white/10 bg-[#050608] flex flex-col justify-between py-12 lg:py-6 select-none"
+      className="relative z-20 w-full min-h-screen lg:h-screen lg:overflow-hidden border-t border-white/[0.06] flex flex-col justify-between py-12 lg:py-6 select-none"
     >
       <header className="max-w-7xl mx-auto w-full px-6 sm:px-12 lg:px-20 flex flex-col sm:flex-row sm:items-end justify-between gap-3 z-20 shrink-0 mb-6 sm:mb-4">
         <div>

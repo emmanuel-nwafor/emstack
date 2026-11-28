@@ -20,6 +20,7 @@ import ToolkitSection from "@/components/sections/ToolkitSection";
 import BlogSection from "@/components/sections/BlogSection";
 import ContactSection from "@/components/sections/ContactSection";
 import ScrollAnimationManager from "@/components/ScrollAnimationManager";
+import AuroraBackground from "@/components/AuroraBackground";
 import gsap from "gsap";
 
 export default function Home() {
@@ -83,16 +84,8 @@ export default function Home() {
   };
 
   return (
-    <div
-      className="relative min-h-screen w-full font-sans select-none overflow-x-hidden text-white bg-[#050608]"
-      style={{
-        backgroundImage: `
-          radial-gradient(ellipse 65% 50% at 0% 0%, rgba(147, 51, 234, 0.16) 0%, rgba(88, 28, 135, 0.06) 40%, transparent 70%),
-          radial-gradient(circle 600px at 100% 25%, rgba(168, 85, 247, 0.05) 0%, transparent 60%),
-          radial-gradient(circle 700px at 50% 85%, rgba(147, 51, 234, 0.03) 0%, transparent 70%)
-        `,
-      }}
-    >
+    <div className="relative min-h-screen w-full font-sans select-none overflow-x-hidden text-white">
+      <AuroraBackground />
       <ScrollAnimationManager mode={displayedMode} />
       <SideDock />
 
@@ -112,7 +105,7 @@ export default function Home() {
         onLoadCustomTrack={loadCustomTrack}
       />
 
-      <main ref={mainRef}>
+      <main ref={mainRef} className="relative z-10">
         <HeroSection
           content={activeContent}
           onScrollTo={scrollToSection}

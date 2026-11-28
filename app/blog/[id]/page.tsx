@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Icon } from "@iconify/react";
 import { PORTFOLIO_CONTENT } from "@/data/portfolioContent";
 import BlogMusicPlayer from "@/components/BlogMusicPlayer";
+import AuroraBackground from "@/components/AuroraBackground";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -34,13 +35,9 @@ export default async function BlogPostPage({ params }: PageProps) {
   return (
     <div
       className="min-h-screen w-full font-sans text-white select-none overflow-x-hidden"
-      style={{
-        backgroundColor: "#050505",
-        backgroundImage:
-          "radial-gradient(circle at 80% 12%, rgba(192, 132, 252, 0.08) 0%, rgba(147, 51, 234, 0.03) 35%, transparent 65%)",
-      }}
     >
-      <header className="sticky top-0 z-50 backdrop-blur-xl bg-[#050505]/75 border-b border-white/10">
+      <AuroraBackground />
+      <header className="sticky top-0 z-50 backdrop-blur-xl bg-black/40 border-b border-white/10">
         <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link
             href="/"
@@ -66,7 +63,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         </div>
       </header>
 
-      <main className="max-w-4xl mx-auto px-6 py-16 sm:py-24">
+      <main className="relative z-10 max-w-4xl mx-auto px-6 py-16 sm:py-24">
         <div className="mb-10">
           <div className="flex flex-wrap items-center gap-2 mb-6">
             {article.project && (

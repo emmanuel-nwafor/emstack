@@ -21,7 +21,7 @@ export default function PrinciplesSection({ principles }: PrinciplesSectionProps
         </h2>
       </header>
 
-      <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#07090d]/80 overflow-hidden backdrop-blur-xl">
+      <div className="rounded-2xl sm:rounded-3xl border border-white/10 bg-white/[0.03] overflow-hidden backdrop-blur-xl">
         <div className="grid grid-cols-1 md:grid-cols-2">
           {principles.map((item, idx) => {
             const isRightCol = idx % 2 === 1;

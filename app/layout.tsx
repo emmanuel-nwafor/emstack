@@ -42,7 +42,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full flex flex-col overflow-x-hidden font-sans">
+      <body className="min-h-full flex flex-col overflow-x-hidden font-sans bg-[#030508]">
         <GlobalScrollLoader />
         <CustomCursor />
         <SmoothScroll>{children}</SmoothScroll>
