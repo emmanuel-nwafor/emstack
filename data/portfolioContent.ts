@@ -283,6 +283,25 @@ export const PORTFOLIO_CONTENT: Record<NavMode, ModeContent> = {
     ],
     articles: [
       {
+        id: "hotel-voice-concierge-routing",
+        title: "AI Hotel Voice Concierge: Telephony, Sub-Second Latency & Live SIP Routing",
+        subtitle: "Engineering 24/7 autonomous voice agents with Retell AI, Twilio telephony, and deterministic n8n workflows that escalate seamlessly to human front-desk staff.",
+        excerpt: "How I designed and built a production-ready AI Voice Concierge for hotel operations, achieving sub-second conversational latency, real-time booking logs in Google Sheets, and warm SIP transfers.",
+        readTime: "4 min read",
+        date: "Feb 2025",
+        tags: ["Voice AI", "Retell AI", "Twilio SIP", "n8n", "Telephony"],
+        author: "Emmanuel (EMSTACK)",
+        project: "AI Hotel Voice Concierge",
+        youtubeId: "DHe1E4N0dBw",
+        content: [
+          "In modern hospitality, missed phone calls directly translate to lost room bookings and frustrated guests. Front desk staff juggling in-person check-ins during peak arrival hours often let ringing phones roll over to voicemail or suffer extended wait times. I engineered the AI Hotel Voice Concierge to solve this bottleneck with a 24/7 conversational voice agent that answers instantly, resolves guest inquiries, and autonomously logs requests without dropping context.",
+          "The initial architectural hurdle was conversational latency. Standard text-based LLM chains take 2 to 4 seconds to respond—an eternity during a live phone call that leads to awkward pauses and callers talking over the bot. By pairing Retell AI's low-latency streaming pipeline with dedicated Twilio telephony trunks, the voice agent achieves sub-second response times, handles natural human interruptions gracefully, and sounds indistinguishable from a polished hospitality professional.",
+          "For back-office integration, I constructed real-time n8n webhook workflows connected to Google Sheets. When a caller requests early check-in, room service pricing, or a reservation inquiry, the voice agent executes deterministic tool calls mid-conversation. It extracts structured parameters (caller phone, guest name, room preference, arrival dates), validates them against existing availability rules, and instantly records clean line items into the hotel's dispatch ledger.",
+          "Crucially, an autonomous concierge cannot pretend to handle every edge case. When a guest presents an urgent complaint, requests VIP coordination, or demands to speak to management, the agent initiates an automated live SIP transfer. Twilio routes the active audio session directly to the on-duty front-desk phone with zero call drops, providing the human receptionist with a seamless warm handoff.",
+          "This end-to-end architecture demonstrates how modern voice AI transforms hospitality operations: eliminating missed inbound calls, slashing response delays, and freeing hotel staff to focus on in-person guest care."
+        ],
+      },
+      {
         id: "smart-content-dispatcher-blockers",
         title: "Shipping Smart Content Dispatcher: Why Autonomous n8n Pipelines Break in Production",
         subtitle: "Solving LLM JSON output hallucination, multi-API rate limits, and building automated text humanization in JavaScript.",
@@ -696,18 +715,18 @@ export const PORTFOLIO_CONTENT: Record<NavMode, ModeContent> = {
     articles: [
       {
         id: "goeatone-sync-blockers",
-        title: "GoEatOne: In-App Voice Calling, Multi-Store Cart Isolation & 4-App Synchronization",
-        subtitle: "Solving mobile in-app voice VoIP calling, resolving multi-store checkout conflicts, and keeping 4 synchronized apps in lockstep.",
-        excerpt: "How we engineered reliable peer-to-peer in-app voice calling, prevented multi-store cart conflicts, and synchronized 4 mobile apps over WebSockets and FCM.",
-        readTime: "8 min read",
+        title: "GoEatOne: In-App Voice Calling, Multi-Store Cart Isolation & 3-App Synchronization",
+        subtitle: "Solving mobile in-app voice VoIP calling, resolving multi-store checkout conflicts, and keeping 3 synchronized apps in lockstep.",
+        excerpt: "How we engineered reliable peer-to-peer in-app voice calling, prevented multi-store cart conflicts, and synchronized 3 mobile apps over WebSockets and FCM.",
+        readTime: "4 min read",
         date: "Feb 2025",
         tags: ["WebSockets", "VoIP", "Voice Calling", "React Native"],
         author: "Emmanuel (EMSTACK)",
         project: "GoEatOne Ecosystem",
         content: [
-          "Engineering the GoEatOne on-demand delivery ecosystem required coordinating 4 distinct mobile apps concurrently: Customer, Vendor Partners Hub, Couriers & Riders, and Admin. One of our most demanding technical hurdles was delivering seamless in-app voice calling between customers and riders. Initially, we integrated standard telephony SDKs, but while outside cellular calls connected, the peer-to-peer in-app VoIP voice session repeatedly failed to establish clean audio pipelines across mobile networks. Rather than forcing users onto external phone calls that sacrifice customer privacy, I conducted in-depth architectural research into dedicated real-time audio infrastructure. Transitioning to a specialized real-time voice provider delivered sub-200ms connection latencies, ultra-low audio packet drop rates, and crystal-clear in-app voice calling directly within the application.",
+          "Engineering the GoEatOne on-demand delivery ecosystem required coordinating 3 distinct mobile apps concurrently: Customer App, Vendor Partners Hub, and Couriers & Riders. One of our most demanding technical hurdles was delivering seamless in-app voice calling between customers and riders. Initially, we integrated standard telephony SDKs, but while outside cellular calls connected, the peer-to-peer in-app VoIP voice session repeatedly failed to establish clean audio pipelines across mobile networks. Rather than forcing users onto external phone calls that sacrifice customer privacy, I conducted in-depth architectural research into dedicated real-time audio infrastructure. Transitioning to a specialized real-time voice provider delivered sub-200ms connection latencies, ultra-low audio packet drop rates, and crystal-clear in-app voice calling directly within the application.",
           "Another critical architectural challenge was preventing multi-store cart conflicts during checkout. Customers browsing menus across different vendors frequently added items from separate restaurants into a single session. When attempting checkout, calculating cross-vendor delivery routes, dispatching distinct kitchen tickets, and managing split payment gateway settlements across international borders caused transactional race conditions. I engineered a strict cart validation and store-isolation engine that segregates orders by vendor while routing multi-currency payment splits and in-app wallet deductions atomically.",
-          "Keeping 4 native applications synchronized under intermittent network conditions demanded a hybrid real-time synchronization strategy. By combining bidirectional WebSockets for low-latency live order updates with Firebase Cloud Messaging (FCM) high-priority data payloads, order acceptance, driver location telemetry, and partner KYC verifications stay synchronized with zero dropped events across borders."
+          "Keeping 3 native applications synchronized under intermittent network conditions demanded a hybrid real-time synchronization strategy. By combining bidirectional WebSockets for low-latency live order updates with Firebase Cloud Messaging (FCM) high-priority data payloads, order acceptance, driver location telemetry, and partner KYC verifications stay synchronized with zero dropped events across borders."
         ],
       },
       {

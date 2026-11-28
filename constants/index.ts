@@ -75,6 +75,7 @@ export interface ArticleItem {
   content?: string[];
   author?: string;
   project?: string;
+  youtubeId?: string;
 }
 
 export interface TestimonialItem {

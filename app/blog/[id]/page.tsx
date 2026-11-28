@@ -124,6 +124,18 @@ export default async function BlogPostPage({ params }: PageProps) {
           </div>
         </div>
 
+        {article.youtubeId && (
+          <div className="my-8 rounded-2xl overflow-hidden border border-white/15 bg-black aspect-video shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${article.youtubeId}`}
+              title={article.title}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              className="w-full h-full border-0"
+            />
+          </div>
+        )}
+
         <article className="prose prose-invert max-w-none space-y-8 text-neutral-300 text-base sm:text-lg leading-relaxed pt-6 border-t border-white/10">
           {article.content ? (
             article.content.map((paragraph, idx) => (
