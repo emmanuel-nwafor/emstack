@@ -39,9 +39,9 @@ export const PORTFOLIO_CONTENT: Record<NavMode, ModeContent> = {
     contextBadgeStack: "Python · LangChain · FastMCP",
     stats: [
       { value: "100", suffix: "+", label: "Workflows & Pipelines Deployed" },
+      { value: "4", suffix: "", label: "Autonomous AI & Voice Systems" },
       { value: "40", suffix: "+", label: "People collaborated with" },
       { value: "1,000", suffix: "+", label: "Users served across platforms" },
-      { value: "99.9", suffix: "%", label: "Production uptime SLA" },
     ],
     ticker: [
       "LangGraph & Multi-Agent Swarms",
@@ -150,9 +150,9 @@ export const PORTFOLIO_CONTENT: Record<NavMode, ModeContent> = {
       },
       {
         period: "Oct 2025 → Dec 2025",
-        role: "Frontend Software Engineer (Contract)",
+        role: "Frontend & Mobile Software Engineer (Contract)",
         company: "Alpha TV",
-        desc: "Engineered high-performance streaming web applications, optimized component rendering pipelines, and built real-time media player experiences.",
+        desc: "Engineered high-performance streaming web and mobile client interfaces with custom media players, content management dashboards, and real-time live broadcasting feeds.",
       },
       {
         period: "Apr 2025 → Present",
@@ -166,6 +166,18 @@ export const PORTFOLIO_CONTENT: Record<NavMode, ModeContent> = {
         role: "Full Stack Software Engineer",
         company: "Foremade",
         desc: "Engineered end-to-end full-stack web platforms, RESTful APIs, database schema optimizations, and automated deployment pipelines.",
+      },
+      {
+        period: "Jan 2023 → Mar 2025",
+        role: "Full-Stack & Mobile Engineer (Contract)",
+        company: "Independent / Client Engagements",
+        desc: "Engineered cross-platform mobile apps in React Native and high-availability full-stack web platforms. Built microservices, real-time WebSockets, and payment gateway integrations across e-commerce and logistics ventures.",
+      },
+      {
+        period: "Feb 2022 → Dec 2022",
+        role: "Frontend Software Developer",
+        company: "Freelance / Early-Stage Products",
+        desc: "Developed responsive web applications, interactive UI components, RESTful API integrations, and client-facing dashboards using React, JavaScript, and Tailwind CSS.",
       },
     ],
     principles: [
@@ -368,12 +380,12 @@ export const PORTFOLIO_CONTENT: Record<NavMode, ModeContent> = {
     roleTitle: "Full-Stack, Mobile & Systems Engineer",
     lede: "I build resilient software products end to end distributed microservices handling millions of daily queries, native & cross-platform mobile experiences, sub-15ms payment ledger engines on PostgreSQL, and 120 FPS WebGL transmission shaders. The work happens in the messy middle: dropped connections, state desynchronization, and production edge cases.",
     contextBadgeNow: "Core Ledger Architecture",
-    contextBadgeStack: "Nest.js · PostgreSQL · WebGL",
+    contextBadgeStack: "Node.js · React Native · PostgreSQL",
     stats: [
-      { value: String(getYearsOfExperience()), suffix: "+", label: "Years shipping" },
-      { value: "40", suffix: "+", label: "People collaborated with" },
-      { value: "1,000", suffix: "+", label: "Users served across platforms" },
-      { value: "99.9", suffix: "%", label: "Production uptime SLA" },
+      { value: String(getYearsOfExperience()), suffix: "+", label: "Years Shipping Software" },
+      { value: "4", suffix: "", label: "Production Platforms & Apps Shipped" },
+      { value: "40", suffix: "+", label: "People Collaborated With" },
+      { value: "1,000", suffix: "+", label: "Users Served Across Platforms" },
     ],
     ticker: [
       "TypeScript & Strict Typings",
@@ -550,9 +562,9 @@ export const PORTFOLIO_CONTENT: Record<NavMode, ModeContent> = {
       },
       {
         period: "Oct 2025 → Dec 2025",
-        role: "Frontend Software Engineer (Contract)",
+        role: "Frontend & Mobile Software Engineer (Contract)",
         company: "Alpha TV",
-        desc: "Engineered high-performance streaming web applications, optimized component rendering pipelines, and built real-time media player experiences.",
+        desc: "Engineered high-performance streaming web and mobile client interfaces with custom media players, content management dashboards, and real-time live broadcasting feeds.",
       },
       {
         period: "Apr 2025 → Present",
@@ -566,6 +578,18 @@ export const PORTFOLIO_CONTENT: Record<NavMode, ModeContent> = {
         role: "Full Stack Software Engineer",
         company: "Foremade",
         desc: "Engineered end-to-end full-stack web platforms, RESTful APIs, database schema optimizations, and automated deployment pipelines.",
+      },
+      {
+        period: "Jan 2023 → Mar 2025",
+        role: "Full-Stack & Mobile Engineer (Contract)",
+        company: "Independent / Client Engagements",
+        desc: "Engineered cross-platform mobile apps in React Native and high-availability full-stack web platforms. Built microservices, real-time WebSockets, and payment gateway integrations across e-commerce and logistics ventures.",
+      },
+      {
+        period: "Feb 2022 → Dec 2022",
+        role: "Frontend Software Developer",
+        company: "Freelance / Early-Stage Products",
+        desc: "Developed responsive web applications, interactive UI components, RESTful API integrations, and client-facing dashboards using React, JavaScript, and Tailwind CSS.",
       },
     ],
     principles: [
