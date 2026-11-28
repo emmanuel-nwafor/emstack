@@ -299,7 +299,7 @@ export default function AIWorkflowCanvas() {
   );
 
   return (
-    <div className="relative w-full rounded-2xl sm:rounded-3xl border border-white/10 bg-[#08090d]/95 backdrop-blur-2xl overflow-hidden mb-12 shadow-2xl select-none">
+    <div className="relative w-full rounded-2xl sm:rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-2xl overflow-hidden mb-12 shadow-2xl select-none">
       <style>{`
         @keyframes n8nGlitter {
           0% { stroke-dashoffset: 48; }

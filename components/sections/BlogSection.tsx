@@ -42,7 +42,7 @@ export default function BlogSection({ articles }: BlogSectionProps) {
           <Link
             key={item.id}
             href={`/blog/${item.id}`}
-            className="group flex flex-col justify-between p-7 rounded-2xl border border-white/10 bg-[#07090d]/80 backdrop-blur-2xl transition-colors duration-200 hover:bg-white/[0.08] cursor-pointer"
+            className="group flex flex-col justify-between p-7 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-2xl transition-colors duration-200 hover:bg-white/[0.08] cursor-pointer"
           >
             <div>
               <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400 mb-3">

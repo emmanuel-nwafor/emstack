@@ -185,7 +185,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 <Link
                   key={rel.id}
                   href={`/blog/${rel.id}`}
-                  className="group p-6 rounded-2xl border border-white/10 bg-[#07090d]/80 hover:border-purple-300/40 transition-all duration-300 flex flex-col justify-between"
+                  className="group p-6 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-2xl hover:border-purple-300/40 hover:bg-white/[0.06] transition-all duration-300 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400 mb-3">
