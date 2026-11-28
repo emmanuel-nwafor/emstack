@@ -553,7 +553,8 @@ export const PORTFOLIO_CONTENT: Record<NavMode, ModeContent> = {
         liveOn: "Fleet Dispatch & Analytics Web Portals",
         link: "https://voomnow.com.ng/",
         accent: "#06b6d4",
-        deviceType: "browser",
+        deviceType: "mobile",
+        image: "/projects/voomnow.jpg",
       },
       {
         id: "07",
