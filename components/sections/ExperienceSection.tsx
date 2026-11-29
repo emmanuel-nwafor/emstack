@@ -57,6 +57,10 @@ export default function ExperienceSection({ experience }: ExperienceSectionProps
           </li>
         ))}
       </ol>
+
+      <p className="mt-10 ml-4 sm:ml-8 pl-8 sm:pl-12 text-xs font-mono text-neutral-500">
+        2023 – 2024 &middot; Foundation years focused on hands-on engineering &amp; building independent projects.
+      </p>
     </section>
   );
 }

@@ -166,18 +166,6 @@ export const PORTFOLIO_CONTENT: Record<NavMode, ModeContent> = {
         company: "Foremade",
         desc: "Engineered end-to-end full-stack web platforms, RESTful APIs, database schema optimizations, and automated deployment pipelines.",
       },
-      {
-        period: "Jan 2024 → Mar 2025",
-        role: "Full-Stack & Mobile Engineer (Contract)",
-        company: "Independent / Client Engagements",
-        desc: "Engineered cross-platform mobile apps in React Native and high-availability full-stack web platforms. Built microservices, real-time WebSockets, and payment gateway integrations across e-commerce and logistics ventures.",
-      },
-      {
-        period: "Jan 2023 → Dec 2023",
-        role: "Frontend Software Developer",
-        company: "Freelance / Early-Stage Products",
-        desc: "Developed responsive web applications, interactive UI components, RESTful API integrations, and client-facing dashboards using React, JavaScript, and Tailwind CSS.",
-      },
     ],
     principles: [
       {
@@ -596,18 +584,6 @@ export const PORTFOLIO_CONTENT: Record<NavMode, ModeContent> = {
         role: "Full Stack Software Engineer",
         company: "Foremade",
         desc: "Engineered end-to-end full-stack web platforms, RESTful APIs, database schema optimizations, and automated deployment pipelines.",
-      },
-      {
-        period: "Jan 2024 → Mar 2025",
-        role: "Full-Stack & Mobile Engineer (Contract)",
-        company: "Independent / Client Engagements",
-        desc: "Engineered cross-platform mobile apps in React Native and high-availability full-stack web platforms. Built microservices, real-time WebSockets, and payment gateway integrations across e-commerce and logistics ventures.",
-      },
-      {
-        period: "Jan 2023 → Dec 2023",
-        role: "Frontend Software Developer",
-        company: "Freelance / Early-Stage Products",
-        desc: "Developed responsive web applications, interactive UI components, RESTful API integrations, and client-facing dashboards using React, JavaScript, and Tailwind CSS.",
       },
     ],
     principles: [
